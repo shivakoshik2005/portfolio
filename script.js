@@ -49,8 +49,17 @@ const [, sh, ai, blog, ux] = projects;
    2. INTRO CURTAIN, SMOOTH SCROLL & HERO CANVASES
    ========================================================================== */
 const markReady = () => document.body.classList.add('ready');
-addEventListener('load', markReady);
-setTimeout(markReady, 2500);
+const startTime = Date.now();
+const minLoaderMs = 950;
+
+const finishLoad = () => {
+  const elapsed = Date.now() - startTime;
+  const remaining = Math.max(0, minLoaderMs - elapsed);
+  setTimeout(markReady, remaining);
+};
+
+addEventListener('load', finishLoad);
+setTimeout(markReady, 2600);
 
 if (window.Lenis && !calm) {
   const lenis = new Lenis({ anchors: { duration: 1.5, easing: t => 1 - Math.pow(1 - t, 4) }, lerp: .085 });
