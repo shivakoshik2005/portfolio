@@ -1381,9 +1381,7 @@ dialog::backdrop {
     nav {
         transition: translate .5s var(--e);
     }
-   .intro{
-      display:none;
-   }
+
     body:not(.scrolled) nav {
         translate: 150px 0;
     }
