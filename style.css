@@ -1394,7 +1394,9 @@ dialog::backdrop {
     .preview {
         display: none;
     }
-
+.pillbtn light{
+   display:none
+}
     .hero {
         height: auto;
         min-height: 0;
